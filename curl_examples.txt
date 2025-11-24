@@ -1,0 +1,11 @@
+# Register
+curl -X POST http://localhost:3000/api/auth/register -H "Content-Type: application/json" -d '{"name":"Test","email":"t@test.com","password":"123456"}' -c cookie.txt
+
+# Login
+curl -X POST http://localhost:3000/api/auth/login -H "Content-Type: application/json" -d '{"email":"t@test.com","password":"123456"}' -c cookie.txt -b cookie.txt
+
+# Create product (use cookie for session)
+curl -X POST http://localhost:3000/api/products -H "Content-Type: application/json" -d '{"sku":"SKU-100","name":"Tornillo","description":"Tornillo M8","quantity":50,"location":"Bodega"}' -b cookie.txt
+
+# Create movement (OUT)
+curl -X POST http://localhost:3000/api/movements -H "Content-Type: application/json" -d '{"product_id":1,"type":"OUT","quantity":5,"note":"Uso en obra"}' -b cookie.txt

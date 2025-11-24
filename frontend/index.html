@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventario - Frontend</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="container">
+    <header><h1>Inventario - Demo</h1></header>
+    <section id="auth">
+      <h2>Iniciar sesión</h2>
+      <input id="email" placeholder="Email" />
+      <input id="password" placeholder="Password" type="password" />
+      <button id="btnLogin">Login</button>
+      <button id="btnRegister">Register (demo)</button>
+      <div id="authMsg"></div>
+    </section>
+
+    <section id="main" style="display:none;">
+      <div class="top">
+        <div>Usuario: <span id="userName"></span></div>
+        <button id="btnLogout">Cerrar sesión</button>
+      </div>
+
+      <div class="panel">
+        <h3>Productos</h3>
+        <button id="btnRefresh">Refrescar</button>
+        <ul id="productList"></ul>
+        <h4>Nuevo Producto</h4>
+        <input id="p_sku" placeholder="SKU" />
+        <input id="p_name" placeholder="Nombre" />
+        <input id="p_qty" placeholder="Cantidad" type="number" />
+        <input id="p_loc" placeholder="Ubicación" />
+        <button id="btnCreateProduct">Crear Producto</button>
+        <div id="productMsg"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Movimiento (Entrada/Salida)</h3>
+        <select id="m_product"></select>
+        <select id="m_type"><option value="IN">Entrada</option><option value="OUT">Salida</option></select>
+        <input id="m_qty" type="number" placeholder="Cantidad" />
+        <input id="m_note" placeholder="Nota" />
+        <button id="btnCreateMovement">Crear Movimiento</button>
+        <div id="movementMsg"></div>
+        <h4>Últimos movimientos</h4>
+        <ul id="movementList"></ul>
+      </div>
+    </section>
+
+    <footer>
+      <small>Proyecto de ejemplo - TI3041</small>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
